@@ -23,21 +23,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    if (document.querySelector('#tableLog')) {
-        new DataTable('#tableLog', {
-            pageLength: 25,
-            order: [[0, 'asc']],
-            language: {
-                search: "Cari Log:",
-                lengthMenu: "Tampilkan _MENU_ baris",
-                info: "Menampilkan _START_ - _END_ dari _TOTAL_ log",
-                zeroRecords: "Log tidak ditemukan",
-                emptyTable: "Belum ada aktivitas keluar/masuk"
-            }
-        });
-    }
-
-    // Aktifkan tooltip Bootstrap (untuk tombol Finger penuh 200 user)
     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
         new bootstrap.Tooltip(el);
     });

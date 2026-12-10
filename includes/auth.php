@@ -17,8 +17,8 @@ function requireAdmin(): void
 {
     requireLogin();
     if (($_SESSION['user']['role'] ?? '') !== 'admin') {
-        $_SESSION['flash_error'] = 'Akses ditolak. Fitur ini khusus Admin.';
-        header('Location: karyawan.php');
+        $_SESSION['flash_error'] = 'Akses ditolak. Halaman ini khusus Admin.';
+        header('Location: profile.php');
         exit;
     }
 }

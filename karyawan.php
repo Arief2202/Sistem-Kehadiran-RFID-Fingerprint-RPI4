@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/auth.php';
-requireLogin();
+requireAdmin();
 
 $sql = "SELECT e.*,
                f.id_finger, f.sensor_finger_id,
@@ -29,11 +29,9 @@ require_once __DIR__ . '/includes/header.php';
         </small>
     </div>
 
-    <?php if (isAdmin()): ?>
-        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAddEmployee">
-            <i class="bi bi-person-plus-fill me-1"></i>Tambah Karyawan
-        </button>
-    <?php endif; ?>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAddEmployee">
+        <i class="bi bi-person-plus-fill me-1"></i>Tambah Karyawan
+    </button>
 </div>
 
 <div class="card shadow-sm border-0">
@@ -100,7 +98,6 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 </div>
 
-<?php if (isAdmin()): ?>
 <!-- Modal Tambah Karyawan -->
 <div class="modal fade" id="modalAddEmployee" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
@@ -152,6 +149,5 @@ require_once __DIR__ . '/includes/header.php';
         </form>
     </div>
 </div>
-<?php endif; ?>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

@@ -3,7 +3,7 @@ require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/auth.php';
 
 if (!empty($_SESSION['user'])) {
-    header('Location: karyawan.php');
+    header('Location: ' . (isAdmin() ? 'karyawan.php' : 'profile.php'));
     exit;
 }
 
@@ -36,7 +36,7 @@ require_once __DIR__ . '/includes/header.php';
                         <label for="password" class="form-label fw-semibold">Password</label>
                         <div class="input-group">
                             <span class="input-group-text"><i class="bi bi-key"></i></span>
-                            <input type="password" class="form-control" id="password" name="password" placeholder="Default: 12345678" required>
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Masukkan Password" required>
                         </div>
                     </div>
 
@@ -44,10 +44,6 @@ require_once __DIR__ . '/includes/header.php';
                         <i class="bi bi-box-arrow-in-right me-1"></i>Login
                     </button>
                 </form>
-
-                <div class="mt-4 pt-3 border-top text-center">
-                    <small class="text-muted">Default Admin: <code>ADMIN001</code> / <code>12345678</code></small>
-                </div>
             </div>
         </div>
     </div>

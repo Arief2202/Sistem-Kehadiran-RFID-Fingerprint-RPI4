@@ -24,7 +24,7 @@ if ($user && password_verify($password, $user['password'])) {
         'divisi_karyawan' => $user['divisi_karyawan'],
         'role'            => $user['role'],
     ];
-    header('Location: ../karyawan.php');
+    header('Location: ' . ($user['role'] === 'admin' ? '../karyawan.php' : '../profile.php'));
     exit;
 }
 

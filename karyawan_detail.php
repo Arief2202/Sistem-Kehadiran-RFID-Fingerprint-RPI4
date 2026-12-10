@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/auth.php';
-requireLogin();
+requireAdmin();
 
 $nip = trim($_GET['nip'] ?? '');
 $nik = trim($_GET['nik'] ?? '');
@@ -57,21 +57,19 @@ require_once __DIR__ . '/includes/header.php';
         <i class="bi bi-arrow-left me-1"></i>Kembali ke Daftar Karyawan
     </a>
 
-    <?php if (isAdmin()): ?>
-        <div class="d-flex gap-2">
-            <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalEditEmployee">
-                <i class="bi bi-pencil-square me-1"></i>Edit Data
-            </button>
-            <?php if ((int)$emp['id_employee'] !== (int)$_SESSION['user']['id_employee']): ?>
-                <form action="actions/employee_delete.php" method="POST" onsubmit="return confirm('Yakin ingin menghapus karyawan ini beserta data Finger & RFID-nya?');">
-                    <input type="hidden" name="id_employee" value="<?= (int)$emp['id_employee'] ?>">
-                    <button type="submit" class="btn btn-danger btn-sm">
-                        <i class="bi bi-trash-fill me-1"></i>Hapus Karyawan
-                    </button>
-                </form>
-            <?php endif; ?>
-        </div>
-    <?php endif; ?>
+    <div class="d-flex gap-2">
+        <button class="btn btn-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalEditEmployee">
+            <i class="bi bi-pencil-square me-1"></i>Edit Data
+        </button>
+        <?php if ((int)$emp['id_employee'] !== (int)$_SESSION['user']['id_employee']): ?>
+            <form action="actions/employee_delete.php" method="POST" onsubmit="return confirm('Yakin ingin menghapus karyawan ini beserta data Finger & RFID-nya?');">
+                <input type="hidden" name="id_employee" value="<?= (int)$emp['id_employee'] ?>">
+                <button type="submit" class="btn btn-danger btn-sm">
+                    <i class="bi bi-trash-fill me-1"></i>Hapus Karyawan
+                </button>
+            </form>
+        <?php endif; ?>
+    </div>
 </div>
 
 <div class="row justify-content-center">
@@ -130,30 +128,24 @@ require_once __DIR__ . '/includes/header.php';
 
                                     <div>
                                         <?php if (!empty($emp['id_finger'])): ?>
-                                            <?php if (isAdmin()): ?>
-                                                <button type="button"
-                                                        class="btn btn-outline-danger btn-sm w-100"
-                                                        onclick="triggerDeleteCredential(<?= (int)$emp['id_employee'] ?>, 'FINGER', this);">
-                                                    <i class="bi bi-trash me-1"></i>Hapus Finger
-                                                </button>
-                                            <?php endif; ?>
+                                            <button type="button"
+                                                    class="btn btn-outline-danger btn-sm w-100"
+                                                    onclick="triggerDeleteCredential(<?= (int)$emp['id_employee'] ?>, 'FINGER', this);">
+                                                <i class="bi bi-trash me-1"></i>Hapus Finger
+                                            </button>
                                         <?php else: ?>
-                                            <?php if (isAdmin()): ?>
-                                                <?php if (!$isFingerFull): ?>
-                                                    <button type="button" id="btnRegisterFinger"
-                                                            class="btn btn-success btn-sm w-100"
-                                                            onclick="triggerRegister(<?= (int)$emp['id_employee'] ?>, 'FINGER', this);">
-                                                        <i class="bi bi-fingerprint me-1"></i>Daftarkan Finger
-                                                    </button>
-                                                <?php else: ?>
-                                                    <span class="d-inline-block w-100" tabindex="0" data-bs-toggle="tooltip" title="Kapasitas sensor fingerprint sudah penuh (maksimal 200 user)">
-                                                        <button type="button" class="btn btn-secondary btn-sm w-100" disabled>
-                                                            <i class="bi bi-fingerprint me-1"></i>Daftarkan Finger (Penuh)
-                                                        </button>
-                                                    </span>
-                                                <?php endif; ?>
+                                            <?php if (!$isFingerFull): ?>
+                                                <button type="button" id="btnRegisterFinger"
+                                                        class="btn btn-success btn-sm w-100"
+                                                        onclick="triggerRegister(<?= (int)$emp['id_employee'] ?>, 'FINGER', this);">
+                                                    <i class="bi bi-fingerprint me-1"></i>Daftarkan Finger
+                                                </button>
                                             <?php else: ?>
-                                                <span class="badge bg-secondary">Belum Terdaftar</span>
+                                                <span class="d-inline-block w-100" tabindex="0" data-bs-toggle="tooltip" title="Kapasitas sensor fingerprint sudah penuh (maksimal 200 user)">
+                                                    <button type="button" class="btn btn-secondary btn-sm w-100" disabled>
+                                                        <i class="bi bi-fingerprint me-1"></i>Daftarkan Finger (Penuh)
+                                                    </button>
+                                                </span>
                                             <?php endif; ?>
                                         <?php endif; ?>
                                     </div>
@@ -177,23 +169,17 @@ require_once __DIR__ . '/includes/header.php';
 
                                     <div>
                                         <?php if (!empty($emp['id_rfid'])): ?>
-                                            <?php if (isAdmin()): ?>
-                                                <button type="button"
-                                                        class="btn btn-outline-danger btn-sm w-100"
-                                                        onclick="triggerDeleteCredential(<?= (int)$emp['id_employee'] ?>, 'RFID', this);">
-                                                    <i class="bi bi-trash me-1"></i>Hapus RFID
-                                                </button>
-                                            <?php endif; ?>
+                                            <button type="button"
+                                                    class="btn btn-outline-danger btn-sm w-100"
+                                                    onclick="triggerDeleteCredential(<?= (int)$emp['id_employee'] ?>, 'RFID', this);">
+                                                <i class="bi bi-trash me-1"></i>Hapus RFID
+                                            </button>
                                         <?php else: ?>
-                                            <?php if (isAdmin()): ?>
-                                                <button type="button" id="btnRegisterRfid"
-                                                        class="btn btn-primary btn-sm w-100"
-                                                        onclick="triggerRegister(<?= (int)$emp['id_employee'] ?>, 'RFID', this);">
-                                                    <i class="bi bi-credit-card-2-front me-1"></i>Daftarkan RFID
-                                                </button>
-                                            <?php else: ?>
-                                                <span class="badge bg-secondary">Belum Terdaftar</span>
-                                            <?php endif; ?>
+                                            <button type="button" id="btnRegisterRfid"
+                                                    class="btn btn-primary btn-sm w-100"
+                                                    onclick="triggerRegister(<?= (int)$emp['id_employee'] ?>, 'RFID', this);">
+                                                <i class="bi bi-credit-card-2-front me-1"></i>Daftarkan RFID
+                                            </button>
                                         <?php endif; ?>
                                     </div>
                                 </div>
@@ -208,7 +194,7 @@ require_once __DIR__ . '/includes/header.php';
     </div>
 </div>
 
-<?php if (isAdmin()): ?>
+<!-- Modal Edit Karyawan -->
 <div class="modal fade" id="modalEditEmployee" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <form action="actions/employee_update.php" method="POST" enctype="multipart/form-data" class="modal-content">
@@ -246,11 +232,16 @@ require_once __DIR__ . '/includes/header.php';
                         <label class="form-label fw-semibold">Ganti Foto (Opsional)</label>
                         <input type="file" name="foto_karyawan" class="form-control" accept="image/jpeg,image/png,image/webp">
                     </div>
-                    <div class="col-12">
-                        <div class="form-check">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Password Baru (Opsional)</label>
+                        <input type="password" name="new_password" id="inputAdminNewPassword" class="form-control"
+                               placeholder="Kosongkan jika tidak diubah" minlength="6">
+                    </div>
+                    <div class="col-md-6 d-flex align-items-end">
+                        <div class="form-check mb-2">
                             <input class="form-check-input" type="checkbox" name="reset_password" value="1" id="chkResetPass">
                             <label class="form-check-label" for="chkResetPass">
-                                Reset password kembali ke default (<code>12345678</code>)
+                                Reset ke default (<code>12345678</code>)
                             </label>
                         </div>
                     </div>
@@ -265,6 +256,22 @@ require_once __DIR__ . '/includes/header.php';
 </div>
 
 <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const chkReset = document.getElementById('chkResetPass');
+    const inputPass = document.getElementById('inputAdminNewPassword');
+    if (chkReset && inputPass) {
+        chkReset.addEventListener('change', function () {
+            if (this.checked) {
+                inputPass.value = '12345678';
+                inputPass.disabled = true;
+            } else {
+                inputPass.value = '';
+                inputPass.disabled = false;
+            }
+        });
+    }
+});
+
 async function triggerRegister(employeeId, type, btnEl) {
     const originalHtml = btnEl.innerHTML;
     const feedbackEl = document.getElementById('registerFeedback');
@@ -350,6 +357,5 @@ async function triggerDeleteCredential(employeeId, type, btnEl) {
     }
 }
 </script>
-<?php endif; ?>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

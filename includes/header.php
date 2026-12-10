@@ -1,5 +1,6 @@
 <?php
 $currentPage = basename($_SERVER['PHP_SELF']);
+$brandTarget = !empty($_SESSION['user']) ? (isAdmin() ? 'karyawan.php' : 'profile.php') : 'login.php';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -37,7 +38,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 <?php if (!empty($_SESSION['user'])): ?>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm mb-4">
     <div class="container">
-        <a class="navbar-brand" href="karyawan.php">
+        <a class="navbar-brand" href="<?= e($brandTarget) ?>">
             <i class="bi bi-shield-lock-fill text-info me-2"></i>Mixing Room Access
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
@@ -45,9 +46,16 @@ $currentPage = basename($_SERVER['PHP_SELF']);
         </button>
         <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <?php if (isAdmin()): ?>
+                    <li class="nav-item">
+                        <a class="nav-link <?= in_array($currentPage, ['karyawan.php', 'karyawan_detail.php']) ? 'active fw-semibold' : '' ?>" href="karyawan.php">
+                            <i class="bi bi-people-fill me-1"></i>Karyawan
+                        </a>
+                    </li>
+                <?php endif; ?>
                 <li class="nav-item">
-                    <a class="nav-link <?= in_array($currentPage, ['karyawan.php', 'karyawan_detail.php']) ? 'active fw-semibold' : '' ?>" href="karyawan.php">
-                        <i class="bi bi-people-fill me-1"></i>Karyawan
+                    <a class="nav-link <?= $currentPage === 'profile.php' ? 'active fw-semibold' : '' ?>" href="profile.php">
+                        <i class="bi bi-person-badge-fill me-1"></i>Profile
                     </a>
                 </li>
                 <li class="nav-item">
@@ -57,12 +65,12 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 </li>
             </ul>
             <div class="d-flex align-items-center text-white gap-3">
-                <span class="small">
+                <a href="profile.php" class="text-white text-decoration-none small">
                     <i class="bi bi-person-circle me-1"></i><?= e($_SESSION['user']['nama_karyawan']) ?>
                     <span class="badge <?= isAdmin() ? 'bg-info text-dark' : 'bg-secondary' ?> ms-1">
                         <?= strtoupper(e($_SESSION['user']['role'])) ?>
                     </span>
-                </span>
+                </a>
                 <a href="actions/logout.php" class="btn btn-outline-light btn-sm">
                     <i class="bi bi-box-arrow-right me-1"></i>Logout
                 </a>
